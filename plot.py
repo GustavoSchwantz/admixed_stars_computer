@@ -91,15 +91,15 @@ def main() -> None:
 
 	x: str = 'radius'
 	y: str = 'mass'
-	labels: list[str]     = ['CFL']
-	colors: list[str]     = [ 'black']
-	linestyles: list[str] = [ '-']
+	labels: list[str]     = ['CFL', 'MIT57', 'pQCD3', 'FDM1Y0']
+	colors: list[str]     = [ 'black', 'red', 'green', 'cyan']
+	linestyles: list[str] = [ '-', '--', ':', '--']
 	xlim: tuple           = (0, 20)
 	ylim: tuple           = (0, 3)
-	linewidth: float      = 2
+	linewidth: float      = 3
 	xlabel: str = r'R [km]'
 	ylabel: str = r'M [$M_{\odot}$]'
-	loc: str = 'lower left'
+	loc: str = 'upper left'
 
 
 	plot_solution(x=x, y=y, input_folder=input_folder, output_folder=output_folder, labels=labels, 
