@@ -32,7 +32,7 @@ def main() -> None:
 
     table_name: str = "DM_EOS/f_dm_m100_y0.csv"
     csv_path: str = os.path.join(project_path, 'results/jurgen_2016/tov_solutions/') # directory where the .csv with the TOV solutions will be save
-    csv_name: str = os.path.join(csv_path, 'FDM_m1_y0_MIT_B57.csv')
+    csv_name: str = os.path.join(csv_path, 'FDM_m100_y0_MIT_B57.csv')
     
     eos_dm = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
     # eos = CFL()
@@ -46,7 +46,9 @@ def main() -> None:
     central_pressures_in_GeV4 = dimensionless_central_pressures * MF**4
     central_pressures_in_MeV_fm3 = central_pressures_in_GeV4 * cf.GEV4_TO_MEVFM3
 
-    central_pressures_dm  = central_pressures_in_MeV_fm3 #np.geomspace(1e-3, 5e11, 150)
+    #print(central_pressures_in_MeV_fm3)
+
+    central_pressures_dm  = np.geomspace(1.3e0, 4.3e13, 150)
     central_pressures_sqm = np.geomspace(1e-3, 300, 150)
 
     ############################################################
@@ -56,11 +58,11 @@ def main() -> None:
     end: float = time.time()
     print(f"Time to complete: {end - start:.2f} s")
 
-    stars["r1"] = stars["r1"] * cf.R0
-    stars["m1"] = stars["m1"] * cf.R0 / cf.M_SUN_IN_KM
+    stars["radius_1"] = stars["radius_1"] * cf.R0
+    stars["mass_1"] = stars["mass_1"] * cf.R0 / cf.M_SUN_IN_KM
 
-    stars["r2"] = stars["r2"] * cf.R0
-    stars["m2"] = stars["m2"] * cf.R0 / cf.M_SUN_IN_KM
+    stars["radius_2"] = stars["radius_2"] * cf.R0
+    stars["mass_2"] = stars["mass_2"] * cf.R0 / cf.M_SUN_IN_KM
 
     print(stars)
 

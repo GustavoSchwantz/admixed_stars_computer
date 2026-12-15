@@ -28,8 +28,6 @@ def main() -> None:
 	project_path: str = os.getcwd()  # current project directory
 	tables_folder: str = os.path.join(project_path, 
 	                        'equationsofstate/tabulated_eos/')  # directory where the tables are stored
-	input_folder: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
-	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure_2.png') # path where the image will be stored
     
     ############################################################
 
@@ -89,11 +87,14 @@ def main() -> None:
 
 	#kind='line'
 
-	x: str = 'radius'
-	y: str = 'mass'
-	labels: list[str]     = ['CFL', 'MIT57', 'pQCD3', 'FDM1Y0']
-	colors: list[str]     = [ 'black', 'red', 'green', 'cyan']
-	linestyles: list[str] = [ '-', '--', ':', '--']
+	input_folder: str = os.path.join(project_path, 'results/jurgen_2016/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
+	output_folder: str = os.path.join(project_path, 'results/jurgen_2016/figure.png') # path where the image will be stored
+
+	x: str = 'radius_1'
+	y: str = 'mass_1'
+	labels: list[str]     = ['CFL']
+	colors: list[str]     = [ 'black']
+	linestyles: list[str] = [ '-']
 	xlim: tuple           = (0, 20)
 	ylim: tuple           = (0, 3)
 	linewidth: float      = 3

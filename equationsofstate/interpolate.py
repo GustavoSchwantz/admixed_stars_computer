@@ -94,8 +94,8 @@ class FermionicDMEOS(EquationOfState):
                 pressure / self.p_min
             )**(3.0 / 5.0)
 
-        if pressure > self.p_max:
-            raise ValueError("Pressure above EOS table range.")
+        # if pressure > self.p_max:
+        #     raise ValueError("Pressure above EOS table range.")
 
         return float(
             np.exp(self.interpolator(np.log(pressure)))
