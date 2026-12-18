@@ -32,24 +32,38 @@ def main() -> None:
 
     table_name: str = "DM_EOS/f_dm_m100_y0.csv"
     csv_path: str = os.path.join(project_path, 'results/jurgen_2016/tov_solutions/') # directory where the .csv with the TOV solutions will be save
-    csv_name: str = os.path.join(csv_path, 'FDM_m100_y0_MIT_B57.csv')
     
     eos_dm = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
     # eos = CFL()
     eos_sqm = MasslessMITBM()
     # eos = RIPEOS(os.path.join(tables_folder, f'QM_EOS/pQCD_X3.csv'))
 
-    MF = 100  # in GeV
-    dimensionless_central_pressures = np.geomspace(
-        1e-13, 3.3333, 150
-    )  # values similar to the ones used in the paper
-    central_pressures_in_GeV4 = dimensionless_central_pressures * MF**4
-    central_pressures_in_MeV_fm3 = central_pressures_in_GeV4 * cf.GEV4_TO_MEVFM3
+    """ Fixed DM (MF = 100 GeV, Y = 0) pressure values used by Jürgen (2016) for two-fluid stars: """ 
 
-    #print(central_pressures_in_MeV_fm3)
+    #cp_DM = 2.2e2  # 3 x 10^6  MeV/fm^3
+    #cp_DM = 8.5e8  # 3 x 10^10 MeV/fm^3
+    #cp_DM = 2e7    # 3 x 10^9  MeV/fm^3
+
+    cp_SQM = 124    # 600  MeV/fm^3
+
+    csv_name: str = os.path.join(csv_path, f'FDM_m100_y0_MIT_B57_cpSQM{cp_SQM}.csv')
 
     central_pressures_dm  = np.geomspace(1.3e0, 4.3e13, 150)
-    central_pressures_sqm = np.geomspace(1e-3, 300, 150)
+    #central_pressures_dm = np.geomspace(cp_DM, cp_DM, 150)
+    # central_pressures_sqm = np.geomspace(1e-3, 3000, 150)
+    central_pressures_sqm = np.geomspace(cp_SQM, cp_SQM, 150)
+
+    # tov_input = TOVInput(eos_dm)
+
+    # fac = StarFactory(tov_input)
+    # stars: pd.DataFrame = create_stellar_family(fac, central_pressures_dm)
+
+    # stars["radius"] = stars["radius"] * cf.R0
+    # stars["mass"] = stars["mass"] * cf.R0 / cf.M_SUN_IN_KM
+
+    # print(stars)
+
+    # stars.to_csv(csv_name)
 
     ############################################################
 

@@ -125,7 +125,7 @@ def solve_tov(tov_input: TOVInput, central_pressure: float, central_mass: float 
 
     check_integration_validity(tov_integration.success, tov_integration.status)
 
-    #print(tov_integration.t_events)
+    #print('Sou eu!')
     #print(tov_integration.y_events)
 
     return tov_integration
@@ -192,7 +192,10 @@ def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, central_pressure_
 
     two_fluid_tov_integration: Any = solve_ivp(
         two_fluid_tov_equations,
-        (two_fluid_tov_input.MIN_RADIUS, two_fluid_tov_input.MAX_RADIUS),
+        (
+            two_fluid_tov_input.MIN_RADIUS / cf.R0, 
+            two_fluid_tov_input.MAX_RADIUS / cf.R0
+        ),
         initial_integration_vector,
         method="DOP853",
         dense_output=True,
