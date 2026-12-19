@@ -93,17 +93,18 @@ def main() -> None:
 	x: str = 'central_density_1'
 	y: str = 'mass_1'
 	# labels: list[str]     = [r'$\epsilon_{c, dm}$ = 3 x 10$^{6}$ MeV/fm$^{3}$', r'$\epsilon_{c, dm}$ = 3 x 10$^{10}$ MeV/fm$^{3}$']
-	labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$']
-	colors: list[str]     = ['black']
-	linestyles: list[str] = ['-']
-	xlim: tuple           = (0, 2e14)
-	ylim: tuple           = (0, 6.5e-5)
+	labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
+	colors: list[str]     = ['black', 'red']
+	linestyles: list[str] = ['-', '--']
+	xlim: tuple           = (-1e11, 5e11)
+	ylim: tuple           = (2.5e-5, 6.5e-5)
 	linewidth: float      = 2
 	# xlabel: str = r'$\epsilon_{c, qm}$ [MeV/fm$^{3}$]'
 	xlabel: str = r'$\epsilon_{c, dm}$ [MeV/fm$^{3}$]'
 	# ylabel: str = r'$M_{qm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{qm}$ [km]'
 	ylabel: str = r'$M_{dm}$ [$M_{\odot}$]'
+	# ylabel: str = r'$R_{dm}$ [km]'
 	loc: str = 'lower right'
 
 

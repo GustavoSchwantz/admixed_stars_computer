@@ -54,22 +54,20 @@ class TwoFluidTOVInput:
             raise ValueError("Maximum radius has to be larger than minimum radius.")
 
 
-def solve_tov(tov_input: TOVInput, central_pressure: float, central_mass: float = 0.0) -> Any:
-    """Solves the TOV equations (in dimensionless form) for a given central pressure and EOS.
+def solve_tov(tov_input: TOVInput, cp_bar: float, cm_bar: float = 0.0) -> Any:
+    """Solves the TOV equations in dimensionless form for dimensionless central pressure and mass using an EOS.
     Returns a bunch object, see solve_ivp documentation for more details."""
 
-    if central_pressure <= 0:
+    if cp_bar <= 0:
         raise ValueError("Central pressure has to be a larger than zero.")
-    
+
     P0 = cf.E0
-    M0 = cf.R0
+    E0 = cf.E0
+    M0 = cf.R0  
 
     def boundary_event(r_bar: float, y: Array) -> float:
         """Defines the boundary of the star by reaching p(r=R) = 0."""
         return y[1]
-
-    cp_bar = central_pressure / P0
-    cm_bar = central_mass / M0
 
     initial_integration_vector = (cm_bar, cp_bar)
 
@@ -77,6 +75,7 @@ def solve_tov(tov_input: TOVInput, central_pressure: float, central_mass: float 
     boundary_event.direction = -1
 
     def tov_equations(r_bar: float, y: Array) -> tuple[float, float]:
+        """TOV equations in dimensionless form. System of differential equations for dimensionless pressure and mass."""
         
         m_bar, p_bar = y 
 
@@ -87,7 +86,7 @@ def solve_tov(tov_input: TOVInput, central_pressure: float, central_mass: float 
         e = tov_input.eos.energy_density_from(p)
 
         # Convert energy density to dimensionless form
-        e_bar = e / cf.E0
+        e_bar = e / E0
 
         # Dimensionless TOV equations
         dmdr = 4 * np.pi * r_bar**2 * e_bar
@@ -99,8 +98,8 @@ def solve_tov(tov_input: TOVInput, central_pressure: float, central_mass: float 
     tov_integration: Any = solve_ivp(
         tov_equations,
         (
-            tov_input.MIN_RADIUS / cf.R0, 
-            tov_input.MAX_RADIUS / cf.R0
+            tov_input.MIN_RADIUS, 
+            tov_input.MAX_RADIUS
         ),
         initial_integration_vector,
         method="DOP853",
@@ -125,21 +124,20 @@ def solve_tov(tov_input: TOVInput, central_pressure: float, central_mass: float 
 
     check_integration_validity(tov_integration.success, tov_integration.status)
 
-    #print('Sou eu!')
-    #print(tov_integration.y_events)
 
     return tov_integration
 
 
-def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, central_pressure_1: float, central_pressure_2: float) -> Any:
-    """Solves the two-fluid TOV equations (in dimensionless form) for two central pressures and two EOS.
+def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, cp1_bar: float, cp2_bar: float) -> Any:
+    """Solves the two-fluid TOV equations in dimensionless form for two dimensionless central pressures using two EOS's.
     Returns a bunch object, see solve_ivp documentation for more details."""
 
-    if central_pressure_1 <= 0 or central_pressure_2 <= 0:
+    if cp1_bar <= 0 or cp2_bar <= 0:
         raise ValueError("Central pressures have to be larger than zero.")
 
     P0 = cf.E0
-    M0 = cf.R0    
+    E0 = cf.E0
+    M0 = cf.R0
 
     def core_event_1(r: float, y: Array) -> float:
         return y[2]
@@ -152,14 +150,11 @@ def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, central_pressure_
 
     core_event_2.terminal  = True
     core_event_2.direction = -1
-
-    cp1_bar = central_pressure_1 / P0
-    cp2_bar = central_pressure_2 / P0
     
     initial_integration_vector = (0.0, 0.0, cp1_bar, cp2_bar)    
 
     def two_fluid_tov_equations(r_bar: float, y: Array) -> tuple[float, float, float, float]:
-        """Two-fluid TOV equations. System of differential equations for pressures and masses."""
+        """Two-fluid TOV equations in dimensionless form. System of differential equations for dimensionless pressures and masses."""
 
         m1_bar, m2_bar, p1_bar, p2_bar = y 
 
@@ -172,8 +167,8 @@ def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, central_pressure_
         e2: float = two_fluid_tov_input.eos2.energy_density_from(pressure=p2)
 
         # Convert energy densities to dimensionless form
-        e1_bar = e1 / cf.E0
-        e2_bar = e2 / cf.E0
+        e1_bar = e1 / E0
+        e2_bar = e2 / E0
 
         p_bar = p1_bar + p2_bar
         e_bar = e1_bar + e2_bar
@@ -193,8 +188,8 @@ def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, central_pressure_
     two_fluid_tov_integration: Any = solve_ivp(
         two_fluid_tov_equations,
         (
-            two_fluid_tov_input.MIN_RADIUS / cf.R0, 
-            two_fluid_tov_input.MAX_RADIUS / cf.R0
+            two_fluid_tov_input.MIN_RADIUS, 
+            two_fluid_tov_input.MAX_RADIUS
         ),
         initial_integration_vector,
         method="DOP853",

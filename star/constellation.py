@@ -30,7 +30,7 @@ def create_stellar_family(
 def create_two_fluid_stellar_family(
     fac: TwoFluidFactory, central_pressures_1: Iterable[float], central_pressures_2: Iterable[float]
 ) -> pd.DataFrame:
-    """Creates a list of two fluid stars from two EOS and
+    """Creates a list of two fluid stars from two EOS's and
     two arrays of central pressures."""
     with ProcessPoolExecutor() as executor:
         futures = [executor.submit(fac.create_star, cp1, cp2) for cp1, cp2 in zip(central_pressures_1, central_pressures_2)]
