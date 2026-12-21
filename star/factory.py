@@ -79,3 +79,31 @@ class TwoFluidStarFactory:
 
         return TwoFluidStar(cp1_bar, cp2_bar, e1_bar, e2_bar, r1_bar, r2_bar, m1_bar, m2_bar)
     
+
+@dataclass
+class StarFactoryFixedProp(TwoFluidStarFactory):
+    """Creates a two-fluid star in which the quantity of one of the fluids is fixed from two continuous EOS's."""
+
+
+    def create_star(self, min_cp: float, max_cp: float, central_pressure: float, chi_target: float) -> TwoFluidStar:
+
+        while True:
+            mean_cp = (min_cp + max_cp) / 2
+
+            two_fluid_star: TwoFluidStar = super().create_star(mean_cp, central_pressure)
+
+            chi: float = two_fluid_star.mass_1 / (two_fluid_star.mass_1 + two_fluid_star.mass_2)
+
+            if abs(chi - chi_target) < 1e-5:
+                return two_fluid_star
+
+            if abs(max_cp - mean_cp) < 1e-5:
+                
+                return TwoFluidStar(central_pressure_1=None, central_pressure_2=None, central_density_1=None, 
+                                        central_density_2=None, radius_1=None, radius_2=None, mass_1=None, mass_2=None)
+
+            if chi < chi_target:
+                min_cp = mean_cp
+
+            else:
+                max_cp = mean_cp

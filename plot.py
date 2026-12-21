@@ -87,25 +87,28 @@ def main() -> None:
 
 	#kind='line'
 
-	input_folder: str = os.path.join(project_path, 'results/jurgen_2016/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
-	output_folder: str = os.path.join(project_path, 'results/jurgen_2016/figure6.png') # path where the image will be stored
+	input_folder: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
+	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure4c.png') # path where the image will be stored
 
-	x: str = 'central_density_1'
-	y: str = 'mass_1'
+	x: str = 'radius'
+	y: str = 'total_mass'
 	# labels: list[str]     = [r'$\epsilon_{c, dm}$ = 3 x 10$^{6}$ MeV/fm$^{3}$', r'$\epsilon_{c, dm}$ = 3 x 10$^{10}$ MeV/fm$^{3}$']
-	labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
-	colors: list[str]     = ['black', 'red']
-	linestyles: list[str] = ['-', '--']
-	xlim: tuple           = (-1e11, 5e11)
-	ylim: tuple           = (2.5e-5, 6.5e-5)
+	# labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
+	colors: list[str]     = ['blue']
+	labels: list[str]     = [r'$\chi$ = 0.3']
+	linestyles: list[str] = ['-']
+	xlim: tuple           = (0, 15)
+	ylim: tuple           = (0, 3)
 	linewidth: float      = 2
 	# xlabel: str = r'$\epsilon_{c, qm}$ [MeV/fm$^{3}$]'
-	xlabel: str = r'$\epsilon_{c, dm}$ [MeV/fm$^{3}$]'
+	#xlabel: str = r'$\epsilon_{c, dm}$ [MeV/fm$^{3}$]'
+	xlabel: str = r'$R$ [km]'
 	# ylabel: str = r'$M_{qm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{qm}$ [km]'
-	ylabel: str = r'$M_{dm}$ [$M_{\odot}$]'
+	# ylabel: str = r'$M_{dm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{dm}$ [km]'
-	loc: str = 'lower right'
+	ylabel: str = r'$M$ [$M_{\odot}$]'
+	loc: str = 'upper left'
 
 
 	plot_solution(x=x, y=y, input_folder=input_folder, output_folder=output_folder, labels=labels, 
