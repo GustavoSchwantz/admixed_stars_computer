@@ -27,8 +27,8 @@ def main() -> None:
                             'equationsofstate/tabulated_eos/')  # directory where the tables are stored
 
     ######################### PREAMBLE #########################
-
-    table_name: str = "DM_EOS/f_dm_m1_y0.csv"
+    MF = 0.5 
+    table_name: str = f"DM_EOS/f_dm_m{MF}_y0.csv"
     csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be save
     
     eos_dm = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
@@ -36,7 +36,7 @@ def main() -> None:
     # eos_sqm = MasslessMITBM()
     eos_sqm = CFL()
 
-    chi_target: float = 0.9
+    chi_target: float = 1
 
     """ Fixed DM (MF = 100 GeV, Y = 0) pressure values used by Jürgen (2016) for two-fluid stars: """ 
 
@@ -50,7 +50,7 @@ def main() -> None:
     # cp_SQM = 124    # 600  MeV/fm^3
     # cp_SQM = 924    # 3000  MeV/fm^3
 
-    csv_name: str = os.path.join(csv_path, f'FDM_m1_y0_CFL_chi{chi_target}.csv')
+    csv_name: str = os.path.join(csv_path, f'FDM_m{MF}_y0_CFL_chi{chi_target}.csv')
 
     # central_pressures_dm  = np.geomspace(1.3e0, 4.3e10, 150)
     # central_pressures_dm = np.geomspace(cp_DM, cp_DM, 150)
