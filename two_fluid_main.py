@@ -36,7 +36,7 @@ def main() -> None:
     # eos_sqm = MasslessMITBM()
     eos_sqm = CFL()
 
-    chi_target: float = 0.3
+    chi_target: float = 0.9
 
     """ Fixed DM (MF = 100 GeV, Y = 0) pressure values used by Jürgen (2016) for two-fluid stars: """ 
 
@@ -45,7 +45,7 @@ def main() -> None:
     #cp_DM = 2e7    # 3 x 10^9  MeV/fm^3
 
     min_cp: float = 1e-3
-    max_cp: float = 300
+    max_cp: float = 1e4
 
     # cp_SQM = 124    # 600  MeV/fm^3
     # cp_SQM = 924    # 3000  MeV/fm^3
@@ -54,8 +54,11 @@ def main() -> None:
 
     # central_pressures_dm  = np.geomspace(1.3e0, 4.3e10, 150)
     # central_pressures_dm = np.geomspace(cp_DM, cp_DM, 150)
-    central_pressures_sqm = np.geomspace(1e-3, 500, 150)
+    central_pressures_sqm = np.geomspace(1, 750, 300)
     # central_pressures_sqm = np.geomspace(cp_SQM, cp_SQM, 150)
+    
+    # print(central_pressures_sqm)
+    # print([eos_sqm.energy_density_from(p) for p in central_pressures_sqm])
 
     ############################################################
 
@@ -67,21 +70,18 @@ def main() -> None:
     end: float = time.time()
     print(f"Time to complete: {end - start:.2f} s")
 
-    stars['radius']     = stars[['radius_1', 'radius_2']].max(axis=1)
-    stars['total_mass'] = stars['mass_1'] + stars['mass_2']
-
-    stars["radius"]     = stars["radius"] * cf.R0
-    stars["total_mass"] = stars["total_mass"] * cf.R0 / cf.M_SUN_IN_KM
-
-    # stars["central_pressure_1"] = stars["central_pressure_1"] * cf.E0
-    # stars["central_density_1"] = stars["central_density_1"] * cf.E0
-    # stars["radius_1"] = stars["radius_1"] * cf.R0
-    # stars["mass_1"] = stars["mass_1"] * cf.R0 / cf.M_SUN_IN_KM
+    stars["central_pressure_1"] = stars["central_pressure_1"] * cf.E0
+    stars["central_density_1"] = stars["central_density_1"] * cf.E0
+    stars["radius_1"] = stars["radius_1"] * cf.R0
+    stars["mass_1"] = stars["mass_1"] * cf.R0 / cf.M_SUN_IN_KM
     
-    # stars["central_pressure_2"] = stars["central_pressure_2"] * cf.E0
-    # stars["central_density_2"] = stars["central_density_2"] * cf.E0
-    # stars["radius_2"] = stars["radius_2"] * cf.R0
-    # stars["mass_2"] = stars["mass_2"] * cf.R0 / cf.M_SUN_IN_KM
+    stars["central_pressure_2"] = stars["central_pressure_2"] * cf.E0
+    stars["central_density_2"] = stars["central_density_2"] * cf.E0
+    stars["radius_2"] = stars["radius_2"] * cf.R0
+    stars["mass_2"] = stars["mass_2"] * cf.R0 / cf.M_SUN_IN_KM
+
+    stars['radius']     = stars[['radius_1', 'radius_2']].max(axis=1)
+    stars['mass'] = stars['mass_1'] + stars['mass_2']
 
     print(stars)
 

@@ -22,7 +22,6 @@ import numpy as np
 def main() -> None:
 	print('Creating a figure...')
 
-
 	######################### PREAMBLE #########################
 
 	project_path: str = os.getcwd()  # current project directory
@@ -31,78 +30,25 @@ def main() -> None:
     
     ############################################################
 
-	
     ################ CODE TO PLOT TOV SOLUTIONS ################
 
-	#labels: list[str] = ['', '', '', r'DM central density = 1 x 10$^5$ MeV/fm$^3$', r'DM central density = 1 x 10$^6$ MeV/fm$^3$', r'DM central density = 2 x 10$^6$ MeV/fm$^3$',
-	#                        r'', r'DM central density = 1 x 10$^6$ MeV/fm$^3$', r'DM central density = 2 x 10$^6$ MeV/fm$^3$']                    
-	#labels: list[str] = [r'BM central density =  709.42 MeV/fm$^3$', r'BM central density =  6774.92 MeV/fm$^3$']
-	#labels: list[str] = [r'$\chi = 0$', r'$\chi = 0.1$', r'$\chi = 0.3$', r'$\chi = 0.5$', r'$\chi = 0.7$', r'$\chi = 0.9$']
-	#labels: list[str] = [r'CFL70']   
-	#labels: list[str] = ['X = 2', 'X = 3', 'X = 4']
-	#labels: list[str] = ['', '', '', '', '', '', '', '', '']
-	                     
-
-	#markers: list[str] = [':', '-', '-', ':', '-', ':']#, ':', '--'] # for M x E0
-	#markers: list[str] = [':', '-', '-', ':', '-', ':']#, ':', '--'] 
-	#markers: list[str] = ['-', ':', '--', '-', ':', '--', ':', '--', '-']
-
-	#colors: list[str] = ['orange', 'orange', 'gray', 'gray', 'red', 'blue']#, 'green', 'green', 'green'] # for M x E0
-	#colors: list[str] = ['orange', 'orange', 'gray', 'gray', 'red', 'blue'] # for M x E0
-	#colors: list[str] = ['red', 'red', 'red', 'blue', 'blue', 'blue', 'green', 'green', 'green']
-
-	#MFs: list[float] = [30, 30, 30, 30, 100, 100, 30, 100, 100]
-
-	# x: str = 'central_density_2'
-	# xlim: tuple = (0, 6000)
-	#xlim: tuple = (-0.1e-6, 1.5e-6)#3.3e-6)
-
-	#xlabel: str = r'Central Energy Density of Quark Matter (MeV/fm$^3$)'
-	#xlabel: str = r'Central Energy Density of Dark Matter (MeV/fm$^3$)'
-	#xlabel: str = r'Dimensionless Central Energy Density of Dark Matter'
-	#xlabel: str = r'Central Energy Density (MeV/fm$^3$)'
-	#xlabel: str = r'$\chi$'
-	#xlabel: str = r'R (km)'
-
-
-	#y: str = 'radius_2'
-	#ylim: tuple = (2.5e-5, 6.5e-5)
-	#ylim: tuple = (0.5e-3, 1.7e-3)
-	#ylim: tuple = (0, 14)
-	#ylim: tuple = (0, 14)
-    
-    #xlabel: str = r'$\chi$'
-	#ylabel: str = r'Mass of Quark Matter (Solar Mass)'
-	#ylabel: str = r'Mass of Dark Matter (Solar Masses)'
-	#ylabel: str = r'Dimensionless Mass of Dark Matter'
-	#ylabel: str = r'Dimensionless Radius of Dark Matter'
-	#ylabel: str = r'Radius of Quark Matter (km)'
-	#ylabel: str = r'Radius of Dark Matter (km)'
-	#ylabel: str = r'M ($M_{\odot}$)'
-
-
-	#fontsize: str = '11'
-	#loc: str = 'upper right'
-
-
-	#kind='line'
-
 	input_folder: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
-	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure4c.png') # path where the image will be stored
+	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure4d.png') # path where the image will be stored
 
-	x: str = 'radius'
-	y: str = 'total_mass'
+	x: str = 'radius_2'
+	y: str = 'mass'
 	# labels: list[str]     = [r'$\epsilon_{c, dm}$ = 3 x 10$^{6}$ MeV/fm$^{3}$', r'$\epsilon_{c, dm}$ = 3 x 10$^{10}$ MeV/fm$^{3}$']
 	# labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
-	colors: list[str]     = ['blue']
-	labels: list[str]     = [r'$\chi$ = 0.3']
-	linestyles: list[str] = ['-']
+	colors: list[str]     = ['red', 'blue', 'magenta', 'green', 'orange']
+	labels: list[str]     = [r'$\chi$ = 0.1', r'$\chi$ = 0.3', r'$\chi$ = 0.5', r'$\chi$ = 0.7', r'$\chi$ = 0.9']
+	linestyles: list[str] = ['-', '-', '-', '-', '-']
 	xlim: tuple           = (0, 15)
 	ylim: tuple           = (0, 3)
-	linewidth: float      = 2
+	linewidth: float      = 3
 	# xlabel: str = r'$\epsilon_{c, qm}$ [MeV/fm$^{3}$]'
 	#xlabel: str = r'$\epsilon_{c, dm}$ [MeV/fm$^{3}$]'
-	xlabel: str = r'$R$ [km]'
+	# xlabel: str = r'$R$ [km]'
+	xlabel: str = r'$R_{qm}$ [km]'
 	# ylabel: str = r'$M_{qm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{qm}$ [km]'
 	# ylabel: str = r'$M_{dm}$ [$M_{\odot}$]'
