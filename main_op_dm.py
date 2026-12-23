@@ -30,16 +30,16 @@ def main() -> None:
 
     ######################### PREAMBLE #########################
 
-    table_name: str = "DM_EOS/f_dm_m0.5_y0.csv"
+    table_name: str = "DM_EOS/f_dm_m2_y0.csv"
     csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be save
-    csv_name: str = os.path.join(csv_path, 'FDM_m0.5_y0.csv')
+    csv_name: str = os.path.join(csv_path, 'FDM_m2_y0.csv')
     
     eos = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
     # eos = CFL()
     # eos = MasslessMITBM()
     # eos = RIPEOS(os.path.join(tables_folder, f'QM_EOS/pQCD_X3.csv'))
 
-    central_pressures = np.geomspace(1e-3, 300, 150)
+    central_pressures = np.geomspace(1e-3, 2e4, 150)
 
     ############################################################
 

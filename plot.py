@@ -33,15 +33,15 @@ def main() -> None:
     ################ CODE TO PLOT TOV SOLUTIONS ################
 
 	input_folder: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
-	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure4b.png') # path where the image will be stored
+	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure4f.png') # path where the image will be stored
 
 	x: str = 'radius_2'
 	y: str = 'mass'
 	# labels: list[str]     = [r'$\epsilon_{c, dm}$ = 3 x 10$^{6}$ MeV/fm$^{3}$', r'$\epsilon_{c, dm}$ = 3 x 10$^{10}$ MeV/fm$^{3}$']
 	# labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
-	colors: list[str]     = [# ['black', 
+	colors: list[str]     = [#'black',
 	                        'red', 'blue', 'magenta', 'green', 'orange']#, 'purple']
-	labels: list[str]     = [ #[r'$\chi$ = 0', 
+	labels: list[str]     = [#r'$\chi$ = 0',
 	                        r'$\chi$ = 0.1', r'$\chi$ = 0.3', r'$\chi$ = 0.5', r'$\chi$ = 0.7', r'$\chi$ = 0.9']#, r'$\chi$ = 1']
 	linestyles: list[str] = ['-', '-', '-', '-', '-']#, '-', '-']
 	xlim: tuple           = (0, 15)
