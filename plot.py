@@ -33,30 +33,33 @@ def main() -> None:
     ################ CODE TO PLOT TOV SOLUTIONS ################
 
 	input_folder: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
-	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure4f.png') # path where the image will be stored
+	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure3a.png') # path where the image will be stored
 
-	x: str = 'radius_2'
-	y: str = 'mass'
+	x: str = 'mass'
+	y: str = 'LAMBDA'
 	# labels: list[str]     = [r'$\epsilon_{c, dm}$ = 3 x 10$^{6}$ MeV/fm$^{3}$', r'$\epsilon_{c, dm}$ = 3 x 10$^{10}$ MeV/fm$^{3}$']
 	# labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
-	colors: list[str]     = [#'black',
-	                        'red', 'blue', 'magenta', 'green', 'orange']#, 'purple']
-	labels: list[str]     = [#r'$\chi$ = 0',
-	                        r'$\chi$ = 0.1', r'$\chi$ = 0.3', r'$\chi$ = 0.5', r'$\chi$ = 0.7', r'$\chi$ = 0.9']#, r'$\chi$ = 1']
-	linestyles: list[str] = ['-', '-', '-', '-', '-']#, '-', '-']
-	xlim: tuple           = (0, 15)
-	ylim: tuple           = (0, 3)
+	colors: list[str]     = ['black']
+	                        #'red', 'blue', 'magenta', 'green', 'orange', 'purple']
+	labels: list[str]     = [r'CFL']
+	                        #r'$\chi$ = 0.1', r'$\chi$ = 0.3', r'$\chi$ = 0.5', r'$\chi$ = 0.7', r'$\chi$ = 0.9']#, r'$\chi$ = 1']
+	linestyles: list[str] = ['-']#, '-', '-', '-', '-', '-', '-']
+	xlim: tuple           = (0, 5.4)
+	ylim: tuple           = (1e0, 1e6)
 	linewidth: float      = 3
 	# xlabel: str = r'$\epsilon_{c, qm}$ [MeV/fm$^{3}$]'
 	# xlabel: str = r'$\epsilon_{c, dm}$ [MeV/fm$^{3}$]'
 	# xlabel: str = r'$R$ [km]'
-	xlabel: str = r'$R_{qm}$ [km]'
+	# xlabel: str = r'$R_{qm}$ [km]'
+	xlabel: str = r'$M$ [$M_{\odot}$]'
+	# xlabel: str = r'$\beta$'
 	# ylabel: str = r'$M_{qm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{qm}$ [km]'
 	# ylabel: str = r'$M_{dm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{dm}$ [km]'
-	ylabel: str = r'$M$ [$M_{\odot}$]'
-	loc: str = 'upper left'
+	# ylabel: str = r'$M$ [$M_{\odot}$]'
+	ylabel: str = r'$\Lambda$'
+	loc: str = 'upper right'
 
 
 	plot_solution(x=x, y=y, input_folder=input_folder, output_folder=output_folder, labels=labels, 

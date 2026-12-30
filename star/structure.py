@@ -9,8 +9,12 @@ from .tov_solver import Array
 @dataclass(slots=True)
 class Star:
     central_pressure: float
+    central_density: float
     radius: float
     mass: float
+    LAMBDA: float
+    C: float
+    k2: float
     mode: Optional[int] = None
     omega_squared: Optional[float] = None
 

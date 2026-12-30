@@ -22,8 +22,52 @@ class StarFactory:
 
         r_bar = float(self.tov_solution.t_events[0][0])
         m_bar = float(self.tov_solution.y_events[0][0][0])
+        h_bar = float(self.tov_solution.y_events[0][0][2])
+        b_bar = float(self.tov_solution.y_events[0][0][3])
 
-        return Star(cp_bar, r_bar, m_bar)
+        y = ((r_bar * b_bar) / h_bar) - (4 * np.pi * r_bar**3 * (self.tov_input.eos.energy_density_from(pressure=0)/cf.E0) ) / m_bar
+        
+        # Compactness of the star
+        C = m_bar / r_bar
+
+        if C < 1e-3:
+            k2 = self.calculate_k2_small_compactness(C, y)
+
+        else:    
+            k2 = self.calculate_k2(C, y)
+
+        
+        # It computes the tidal deformability parameter for the star
+        LAMBDA = (2 / 3) * k2 / C**5
+
+        central_density = self.tov_input.eos.energy_density_from(pressure=central_pressure)
+
+        cd_bar = central_density / cf.E0
+
+        return Star(cp_bar, cd_bar, r_bar, m_bar, LAMBDA, C, k2)
+    
+    def calculate_k2_small_compactness(self, C: float, y: float) -> float:
+        """It uses Taylor expansion for small values of C to avoid catastrophic cancellation."""
+        term0 = (2 - y) / (2 * (y + 3))
+
+        term1 = (
+            5 * C * (y**2 + 2*y - 6)
+            / (2 * (y + 3)**2)
+        )
+
+        term2 = (
+            -5 * C**2 * (11*y**3 + 66*y**2 + 52*y - 204)
+            / (14 * (y + 3)**3)
+        )
+
+        return term0 + term1 + term2
+
+    def calculate_k2(self, C: float, y: float) -> float:
+        return (8 * C**5 * (1 - 2*C)**2 * (2 + 2 * C * (y - 1) - y) ) / (5 * (
+            2 * C * (6 - 3 * y + 3 * C * (5 * y - 8)) +
+                4 * C**3 * (13 - 11 * y + C * (3 * y - 2) + 2 * C**2 * (1 + y)) +
+                    3 * (1 - 2*C)**2 * (2 - y + 2 * C * (y - 1)) * np.log(1 - 2 * C))
+            )
 
 
 @dataclass(slots=True)

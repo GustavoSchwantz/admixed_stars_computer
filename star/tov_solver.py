@@ -19,7 +19,7 @@ class TOVInput:
     MIN_RADIUS: float = 1e-6
     MAX_RADIUS: float = 1e5
     RELATIVE_TOLERANCE: float = 1e-6
-    ABSOLUTE_TOLERANCE: list[float] = field(default_factory=lambda: [1e-4, 1e-15])
+    ABSOLUTE_TOLERANCE: list[float] = field(default_factory=lambda: [1e-4, 1e-15, 1e-4, 1e-4,])
     events: Iterable[Event] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -41,7 +41,7 @@ class TwoFluidTOVInput:
     MIN_RADIUS: float = 1e-6
     MAX_RADIUS: float = 1e5
     RELATIVE_TOLERANCE: float = 1e-6
-    ABSOLUTE_TOLERANCE: list[float] = field(default_factory=lambda: [1e-4, 1e-4, 1e-15, 1e-15])
+    ABSOLUTE_TOLERANCE: list[float] = field(default_factory=lambda: [1e-4, 1e-4, 1e-12, 1e-12])
     events: Iterable[Event] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -55,11 +55,15 @@ class TwoFluidTOVInput:
 
 
 def solve_tov(tov_input: TOVInput, cp_bar: float, cm_bar: float = 0.0) -> Any:
-    """Solves the TOV equations in dimensionless form for dimensionless central pressure and mass using an EOS.
+    """Solves the TOV and H(r) metric function ODEs equations in dimensionless form 
+    for dimensionless central pressure and mass using an EOS.
     Returns a bunch object, see solve_ivp documentation for more details."""
 
     if cp_bar <= 0:
-        raise ValueError("Central pressure has to be a larger than zero.")
+        raise ValueError("Central pressure has to be larger than zero.")
+
+    if cm_bar < 0:
+        raise ValueError("Central mass has to be larger than or equal to zero.")    
 
     P0 = cf.E0
     E0 = cf.E0
@@ -69,15 +73,16 @@ def solve_tov(tov_input: TOVInput, cp_bar: float, cm_bar: float = 0.0) -> Any:
         """Defines the boundary of the star by reaching p(r=R) = 0."""
         return y[1]
 
-    initial_integration_vector = (cm_bar, cp_bar)
+    initial_integration_vector = (cm_bar, cp_bar, tov_input.MIN_RADIUS**2, 2 * tov_input.MIN_RADIUS)
 
     boundary_event.terminal = True
     boundary_event.direction = -1
 
-    def tov_equations(r_bar: float, y: Array) -> tuple[float, float]:
-        """TOV equations in dimensionless form. System of differential equations for dimensionless pressure and mass."""
+    def tov_equations(r_bar: float, y: Array) -> tuple[float, float, float, float]:
+        """TOV and H(r) equations in dimensionless form. System of differential 
+        equations for dimensionless pressure, mass and metric perturbation (for tidal deformability)"""
         
-        m_bar, p_bar = y 
+        m_bar, p_bar, h_bar, b_bar = y 
 
         # Convert dimensionless pressure to MeV/fm^3
         p = p_bar * P0
@@ -93,7 +98,17 @@ def solve_tov(tov_input: TOVInput, cp_bar: float, cm_bar: float = 0.0) -> Any:
 
         dpdr = -(e_bar + p_bar) * (m_bar + 4 * np.pi * r_bar**3 * p_bar) / (r_bar * (r_bar - 2 * m_bar))
 
-        return (dmdr, dpdr)
+        
+        # ODEs for tidal deformability parameters
+        dhdr = b_bar
+
+        dbdr = (2 * h_bar * ( - 2 * np.pi * (5 * e_bar + 9 * p_bar + (e_bar + p_bar) / tov_input.eos.sound_speed_squared_from(p)) +
+                           3 / r_bar**2 + 2 * (m_bar/r_bar**2 + 4 * np.pi * r_bar * p_bar)**2 / (1 - 2 * m_bar/r_bar)
+                       ) / (1 - 2 * m_bar/r_bar) + 
+                       ((2 * b_bar)/r_bar) * (-1 + m_bar/r_bar + 2 * np.pi * r_bar**2 * (e_bar - p_bar)) / (1 - 2 * m_bar/r_bar))
+
+
+        return (dmdr, dpdr, dhdr, dbdr)
 
     tov_integration: Any = solve_ivp(
         tov_equations,
@@ -215,6 +230,7 @@ def solve_two_fluid_tov(two_fluid_tov_input: TwoFluidTOVInput, cp1_bar: float, c
     check_integration_validity(two_fluid_tov_integration.success, two_fluid_tov_integration.status)
 
     return two_fluid_tov_integration
+
 
 class TOVIntegrationError(Exception):
     pass

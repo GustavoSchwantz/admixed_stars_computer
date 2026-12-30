@@ -31,39 +31,42 @@ def main() -> None:
     ######################### PREAMBLE #########################
 
     table_name: str = "DM_EOS/f_dm_m2_y0.csv"
-    csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be save
-    csv_name: str = os.path.join(csv_path, 'FDM_m2_y0.csv')
+    csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be saved
+    csv_name: str = os.path.join(csv_path, 'CFL_ms150_delta160_B70.csv')
     
-    eos = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
-    # eos = CFL()
+    # eos = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
+    eos: EquationOfState = CFL()
     # eos = MasslessMITBM()
     # eos = RIPEOS(os.path.join(tables_folder, f'QM_EOS/pQCD_X3.csv'))
 
-    central_pressures = np.geomspace(1e-3, 2e4, 150)
+    central_pressures = np.geomspace(1e-3, 3e2, 150)
+
+    print(central_pressures)
+
+    P0 = cf.E0
+    E0 = cf.E0
+    M0 = cf.R0
+    R0 = cf.R0
 
     ############################################################
 
-    stars: pd.DataFrame = create_stars(eos, central_pressures)
+    tov_input: TOVInput = TOVInput(eos)
+
+    fac: StarFactory = StarFactory(tov_input)
+    stars: pd.DataFrame = create_stellar_family(fac, central_pressures)
 
     end: float = time.time()
     print(f"Time to complete: {end - start:.2f} s")
 
-    stars["radius"] = stars["radius"] * cf.R0
-    stars["mass"] = stars["mass"] * cf.R0 / cf.M_SUN_IN_KM
+    stars["central_pressure"] = stars["central_pressure"] * P0
+    stars["central_density"] = stars["central_density"] * E0
+    stars["radius"] = stars["radius"] * R0
+    stars["mass"] = stars["mass"] * M0 / cf.M_SUN_IN_KM
 
     print(stars)
 
     stars.to_csv(csv_name)
 
-
-def create_stars(eos: EquationOfState, central_pressures: Array) -> pd.DataFrame:
-
-    tov_input = TOVInput(eos)
-
-    fac = StarFactory(tov_input)
-    stars: pd.DataFrame = create_stellar_family(fac, central_pressures)
-
-    return stars 
 
 if __name__ == "__main__":
     main()

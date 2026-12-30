@@ -42,12 +42,13 @@ def plot_solution(x: str, y: str, input_folder: str, output_folder: str, labels:
 
 	for csv_file, label, linestyle, color in zip(csv_files, labels, linestyles, colors):
 		pd.read_csv(csv_file).plot(x, y, xlim=xlim, ylim=ylim, ax=ax, 
-			label=label, linestyle=linestyle, color=color, linewidth=linewidth)
+			label=label, linestyle=linestyle, color=color, linewidth=linewidth, logy=True)
 
 	plt.xlabel(xlabel)
 	plt.ylabel(ylabel)
 	
-	# ax.tick_params(axis='both', which='both', top=True, bottom=True, left=True, right=True)
+	ax.tick_params(axis='both', which='both', top=True, bottom=True, left=True, right=True)
+	ax.minorticks_on()
 	ax.legend(loc=loc)
 
 	plt.savefig(output_folder)   
