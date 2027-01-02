@@ -33,36 +33,37 @@ def main() -> None:
     ################ CODE TO PLOT TOV SOLUTIONS ################
 
 	input_folder: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/')  # directory where the .csv files with the TOV solutions are stored
-	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure3a.png') # path where the image will be stored
+	output_folder: str = os.path.join(project_path, 'results/huang_2026/figure3b.png') # path where the image will be stored
 
-	x: str = 'mass'
+	x: str = 'C'
 	y: str = 'LAMBDA'
 	# labels: list[str]     = [r'$\epsilon_{c, dm}$ = 3 x 10$^{6}$ MeV/fm$^{3}$', r'$\epsilon_{c, dm}$ = 3 x 10$^{10}$ MeV/fm$^{3}$']
 	# labels: list[str]     = [r'$\epsilon_{c, qm}$ = 600 MeV/fm$^{3}$', r'$\epsilon_{c, qm}$ = 3000 MeV/fm$^{3}$']
-	colors: list[str]     = ['black']
-	                        #'red', 'blue', 'magenta', 'green', 'orange', 'purple']
-	labels: list[str]     = [r'CFL']
+	colors: list[str]     = ['black',
+	                        'red', 'green', 'orange', 'gray', 'cyan']#, 'purple']
+	labels: list[str]     = ['CFL', 'MIT57', 'pQCD2', 'pQCD3', 'pQCD4', 'FDM1Y0']
 	                        #r'$\chi$ = 0.1', r'$\chi$ = 0.3', r'$\chi$ = 0.5', r'$\chi$ = 0.7', r'$\chi$ = 0.9']#, r'$\chi$ = 1']
-	linestyles: list[str] = ['-']#, '-', '-', '-', '-', '-', '-']
-	xlim: tuple           = (0, 5.4)
+	linestyles: list[str] = ['-', '--', '--', '-', ':', '--']#, '-']
+	xlim: tuple           = (0, 0.3)
 	ylim: tuple           = (1e0, 1e6)
 	linewidth: float      = 3
 	# xlabel: str = r'$\epsilon_{c, qm}$ [MeV/fm$^{3}$]'
 	# xlabel: str = r'$\epsilon_{c, dm}$ [MeV/fm$^{3}$]'
-	# xlabel: str = r'$R$ [km]'
+	# xlabel: str = r'R [km]'
 	# xlabel: str = r'$R_{qm}$ [km]'
-	xlabel: str = r'$M$ [$M_{\odot}$]'
-	# xlabel: str = r'$\beta$'
+	# xlabel: str = r'M [M$_{\odot}$]'
+	xlabel: str = r'$\beta$'
 	# ylabel: str = r'$M_{qm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{qm}$ [km]'
 	# ylabel: str = r'$M_{dm}$ [$M_{\odot}$]'
 	# ylabel: str = r'$R_{dm}$ [km]'
-	# ylabel: str = r'$M$ [$M_{\odot}$]'
+	# ylabel: str = r'M [M$_{\odot}$]'
 	ylabel: str = r'$\Lambda$'
 	loc: str = 'upper right'
+	logy: bool = True
 
 
-	plot_solution(x=x, y=y, input_folder=input_folder, output_folder=output_folder, labels=labels, 
+	plot_solution(x=x, y=y, input_folder=input_folder, output_folder=output_folder, labels=labels, logy=logy,
         linestyles=linestyles, colors=colors, xlim=xlim, ylim=ylim, xlabel=xlabel, ylabel=ylabel, linewidth=linewidth, loc=loc)
     
     ############################################################

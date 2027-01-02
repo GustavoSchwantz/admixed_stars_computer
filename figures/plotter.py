@@ -30,7 +30,8 @@ def plot_eos(EOSs: list[EquationOfState], labels: list[str], linestyles: list[st
 
 
 def plot_solution(x: str, y: str, input_folder: str, output_folder: str, labels: list[str], colors: list[str], 
-	xlim: tuple,  ylim: tuple, linewidth: float, linestyles: list[str], xlabel: str, ylabel: str, loc: str) -> None:
+	xlim: tuple,  ylim: tuple, linewidth: float, linestyles: list[str], xlabel: str, ylabel: str, loc: str, logx: bool = False,
+	logy: bool = False) -> None:
 
 	fig, ax = plt.subplots()
 
@@ -42,7 +43,7 @@ def plot_solution(x: str, y: str, input_folder: str, output_folder: str, labels:
 
 	for csv_file, label, linestyle, color in zip(csv_files, labels, linestyles, colors):
 		pd.read_csv(csv_file).plot(x, y, xlim=xlim, ylim=ylim, ax=ax, 
-			label=label, linestyle=linestyle, color=color, linewidth=linewidth, logy=True)
+			label=label, linestyle=linestyle, color=color, linewidth=linewidth, logx=logx, logy=logy)
 
 	plt.xlabel(xlabel)
 	plt.ylabel(ylabel)

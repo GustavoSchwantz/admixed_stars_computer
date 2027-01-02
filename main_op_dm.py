@@ -30,18 +30,21 @@ def main() -> None:
 
     ######################### PREAMBLE #########################
 
-    table_name: str = "DM_EOS/f_dm_m2_y0.csv"
+    X: float = 4
+    MF: float = 1
+    Y: float = 0
+
+    table_name: str = f"DM_EOS/f_dm_m{MF}_y{Y}.csv"
+    # table_name: str = f'QM_EOS/pQCD_X{X}.csv'
     csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be saved
-    csv_name: str = os.path.join(csv_path, 'CFL_ms150_delta160_B70.csv')
+    csv_name: str = os.path.join(csv_path, f'FDM_m{MF}_y{Y}.csv')
     
-    # eos = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
-    eos: EquationOfState = CFL()
+    eos = FermionicDMEOS(os.path.join(tables_folder, table_name)) 
+    # eos: EquationOfState = CFL()
     # eos = MasslessMITBM()
-    # eos = RIPEOS(os.path.join(tables_folder, f'QM_EOS/pQCD_X3.csv'))
+    # eos = RIPEOS(os.path.join(tables_folder, table_name))
 
-    central_pressures = np.geomspace(1e-3, 3e2, 150)
-
-    print(central_pressures)
+    central_pressures = np.geomspace(1e-2, 1e3, 150)
 
     P0 = cf.E0
     E0 = cf.E0
@@ -64,6 +67,16 @@ def main() -> None:
     stars["mass"] = stars["mass"] * M0 / cf.M_SUN_IN_KM
 
     print(stars)
+
+    # max_mass_star = stars.loc[[stars["mass"].idxmax()]]
+
+    # print(max_mass_star)
+
+    # print(r"M$_{max}$: {max_mass_star["mass"]: .2f} M$_{\odot}$")
+    # print(f"R$_{M_{max}}$: {max_mass_star["radius"]: .2f} km")
+    # print(f"$\epsilon_{c, M_{max}}$: {max_mass_star["central_density"]: .2f} MeV/fm$^{3}$")
+    # print(f"$\Lambda_{1.4}$: {max_mass_star["LAMBDA"]: .2f}")
+
 
     stars.to_csv(csv_name)
 
