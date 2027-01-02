@@ -24,16 +24,16 @@ def main() -> None:
 
     project_path: str = os.getcwd()  # current project directory
     tables_folder: str = os.path.join(project_path, 
-                            'equationsofstate/tabulated_eos/DM_EOS/')  # directory where the tables are stored
+                            'equationsofstate/tabulated_eos/')  # directory where the tables are stored
 
     ######################### PREAMBLE #########################
 
-    MF = 2 # fermionic dark matter in GeV
+    MF = 1 # fermionic dark matter in GeV
     Y = 0  # interaction strength of fermionic dark matter
     z_values = np.geomspace(1e-2, 1e1, 200) # dimensionsless Fermi momenta
 
-    table_name: str = f"f_dm_m{MF}_y0.csv" # name of the .csv file where the table will be stored
-    csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be save
+    table_name: str = f"DM_EOS/f_dm_m{MF}_y{Y}.csv" # name of the .csv file where the table will be stored
+    csv_path: str = os.path.join(project_path, 'results/huang_2026/tov_solutions/') # directory where the .csv with the TOV solutions will be saved
     
     # FDM_table_maker(MF, Y, z_values, os.path.join(tables_folder, table_name))
 
